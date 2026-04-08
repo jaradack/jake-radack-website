@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jake Radack | Accounting & Audit | Eller College of Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #1B2A4A;
+      --navy2:  #243459;
+      --gold:   #B8912A;
+      --gold2:  #D4A843;
+      --light:  #F5F7FA;
+      --white:  #FFFFFF;
+      --text:   #2C3E50;
+      --muted:  #6B7A8D;
+      --border: #DDE3ED;
+      --accent: #EAF0FB;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.7; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.25; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold2); }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .section { padding: 90px 0; }
+    .section-alt { background: var(--light); }
+    .tag { display: inline-block; background: var(--accent); color: var(--navy); border: 1px solid var(--border); border-radius: 50px; padding: 4px 14px; font-size: 0.78rem; font-weight: 500; margin: 3px; }
+    .tag-gold { background: #FBF4E3; color: #7A5C10; border-color: #D4A843; }
+    .tag-green { background: #EAF7EA; color: #1A5C1A; border-color: #B2D8B2; }
+    .btn { display: inline-block; padding: 13px 30px; border-radius: 4px; font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: var(--gold); color: var(--navy); }
+    .btn-primary:hover { background: var(--gold2); color: var(--navy); }
+    .btn-outline { border: 2px solid var(--gold); color: var(--gold); background: transparent; }
+    .btn-outline:hover { background: var(--gold); color: var(--navy); }
+    .btn-white { border: 2px solid rgba(255,255,255,0.7); color: var(--white); background: transparent; }
+    .btn-white:hover { background: var(--white); color: var(--navy); }
+    .section-label { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .section-heading { font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--navy); margin-bottom: 0.8rem; }
+    .section-subhead { font-size: 1rem; color: var(--muted); max-width: 660px; margin-bottom: 3rem; line-height: 1.7; }
+    .divider { width: 48px; height: 3px; background: var(--gold); margin: 0.8rem 0 1.8rem; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(27,42,74,0.97); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(184,145,42,0.2); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); font-size: 0.83rem; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 7px 18px; border-radius: 4px; font-weight: 600 !important; }
+    .nav-cta:hover { background: var(--gold2) !important; }
+
+    /* HERO */
+    #hero { min-height: 100vh; background: linear-gradient(135deg, #0F1B35 0%, var(--navy) 60%, #243459 100%); display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 64px; }
+    #hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23B8912A' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+    .hero-eyebrow { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .hero-name { font-size: clamp(2.8rem, 5vw, 4.5rem); color: var(--white); line-height: 1.1; margin-bottom: 0.5rem; }
+    .hero-title { font-family: 'Inter', sans-serif; font-size: 1.05rem; color: rgba(255,255,255,0.65); font-weight: 300; margin-bottom: 1.5rem; }
+    .hero-tagline { font-size: 1.15rem; color: rgba(255,255,255,0.9); font-style: normal; border-left: 3px solid var(--gold); padding-left: 1rem; margin-bottom: 2.5rem; font-family: 'Playfair Display', serif; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+    .hero-stat { text-align: center; padding: 0.8rem; background: rgba(255,255,255,0.05); border-radius: 6px; border: 1px solid rgba(184,145,42,0.2); }
+    .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); display: block; }
+    .hero-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-photo { width: 340px; height: 420px; object-fit: cover; object-position: top center; border-radius: 6px; border: 3px solid rgba(184,145,42,0.35); box-shadow: 0 30px 80px rgba(0,0,0,0.5); display: block; margin: 0 auto; }
+
+    /* BIO */
+    .bio-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: start; }
+    .bio-text p { margin-bottom: 1.15rem; font-size: 1.02rem; color: #3a4a5c; line-height: 1.75; }
+    .bio-card { background: var(--navy); color: var(--white); border-radius: 8px; padding: 1.8rem; margin-bottom: 1.5rem; }
+    .bio-card h4 { color: var(--gold); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; font-family: 'Inter', sans-serif; font-weight: 700; margin-bottom: 0.8rem; }
+    .bio-list { list-style: none; }
+    .bio-list li { padding: 4px 0; font-size: 0.88rem; color: rgba(255,255,255,0.8); }
+    .bio-list li::before { content: '→ '; color: var(--gold); }
+    .dreaded-box { background: #FFF8F0; border: 1px solid #D4A843; border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 1.2rem 1.4rem; margin-top: 1.5rem; }
+    .dreaded-box h4 { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #7A5C10; margin-bottom: 0.4rem; }
+    .dreaded-box p { font-size: 0.88rem; color: #5a4010; }
+
+    /* PERSONA TABS — Card Nav */
+    .persona-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin-bottom: 2.5rem; }
+    .persona-tab { display: flex; flex-direction: column; align-items: flex-start; padding: 0.9rem 1rem; background: var(--white); border: 1px solid var(--border); border-top: 3px solid transparent; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; font-family: 'Inter', sans-serif; text-align: left; }
+    .persona-tab:hover { border-color: var(--gold); border-top-color: var(--gold); box-shadow: 0 8px 24px rgba(27,42,74,0.15); transform: translateY(-3px); }
+    .persona-tab.active { background: var(--navy); border-color: var(--navy); border-top-color: var(--gold); }
+    .persona-tab .tab-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 0.3rem; display: block; }
+    .persona-tab.active .tab-num { color: var(--gold); }
+    .persona-tab .tab-title { font-size: 0.78rem; font-weight: 700; color: var(--navy); line-height: 1.25; display: block; margin-bottom: 0.25rem; }
+    .persona-tab.active .tab-title { color: var(--white); }
+    .persona-tab .tab-desc { font-size: 0.68rem; color: var(--muted); line-height: 1.35; display: block; }
+    .persona-tab.active .tab-desc { color: rgba(255,255,255,0.55); }
+    .persona-tab:hover .tab-title { color: var(--navy); }
+    .persona-tab.active:hover .tab-title { color: var(--white); }
+    .persona-panel { display: none; }
+    .persona-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* VALUES */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .value-card { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--gold); border-radius: 8px; padding: 1.8rem; transition: box-shadow 0.2s; }
+    .value-card:hover { box-shadow: 0 8px 28px rgba(27,42,74,0.1); }
+    .value-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .value-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .value-card p { font-size: 0.87rem; color: var(--muted); }
+    .value-evidence { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin-top: 0.6rem; font-family: 'Inter', sans-serif; }
+
+    /* COMMUNICATION STYLE */
+    .comms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .term-def { background: var(--accent); border-radius: 6px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; font-size: 0.83rem; color: var(--navy2); }
+    .term-def strong { color: var(--navy); }
+    .insight-box { background: #FBF4E3; border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 1.1rem 1.4rem; margin-bottom: 1.2rem; }
+    .insight-box h4 { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #7A5C10; margin-bottom: 0.4rem; }
+    .insight-box p { font-size: 0.87rem; color: #5a4010; }
+    .style-plot { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem; margin-bottom: 1.2rem; }
+    .style-plot h4 { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 1rem; text-align: center; }
+    .quadrant-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; background: var(--border); border-radius: 4px; overflow: hidden; position: relative; height: 240px; }
+    .quadrant { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.7rem; }
+    .q-amiable { background: #F0F7FF; } .q-expressive { background: #FFF8F0; }
+    .q-analytical { background: #F5FFF5; } .q-driver { background: #FFF5F5; }
+    .quadrant-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .quadrant-sub { font-size: 0.58rem; color: var(--muted); }
+    .q-expressive .quadrant-label { color: #C05C00; } .q-analytical .quadrant-label { color: #1A6633; }
+    .q-amiable .quadrant-label { color: #1A4A8A; } .q-driver .quadrant-label { color: #8A1A1A; }
+    .plot-dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); }
+    .dot-self { background: var(--navy); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 2; }
+    .dot-others { background: var(--gold); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); z-index: 2; }
+    .plot-legend { display: flex; gap: 1.5rem; margin-top: 0.8rem; justify-content: center; }
+    .legend-item { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .adj-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 1rem; }
+    .adj-table th { background: var(--navy); color: var(--white); padding: 8px 12px; text-align: left; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .adj-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .adj-table tr:nth-child(even) td { background: var(--light); }
+    .adj-count { display: inline-block; background: var(--navy); color: var(--white); border-radius: 50px; padding: 1px 8px; font-size: 0.7rem; font-weight: 600; margin-left: 4px; }
+    .adj-shared { background: var(--gold); }
+
+    /* TEAM CULTURE */
+    .wep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .wep-item { margin-bottom: 1.1rem; }
+    .wep-label { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--text); margin-bottom: 4px; }
+    .wep-label span { color: var(--muted); font-size: 0.76rem; }
+    .wep-track { height: 9px; background: var(--border); border-radius: 5px; overflow: hidden; }
+    .wep-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--navy), var(--navy2)); }
+    .scores-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.8rem; }
+    .score-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; text-align: center; }
+    .score-big { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--navy); line-height: 1; }
+    .score-unit { font-size: 1rem; color: var(--muted); }
+    .score-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+    .score-context { font-size: 0.68rem; color: var(--gold); font-weight: 600; margin-top: 0.15rem; }
+    .quote-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.4rem; position: relative; margin-bottom: 1rem; }
+    .quote-card::before { content: '"'; position: absolute; top: -8px; left: 14px; font-size: 2.5rem; color: var(--gold); font-family: 'Playfair Display', serif; line-height: 1; }
+    .quote-text { font-style: italic; font-size: 0.88rem; color: var(--text); }
+    .quote-type { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.4rem; }
+    .quote-reinforce { color: #1A6633; } .quote-develop { color: #7A5C10; }
+
+    /* GROWTH MINDSET */
+    .growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .growth-timeline { position: relative; padding-left: 2rem; }
+    .growth-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--gold), var(--navy)); }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-dot { position: absolute; left: -2.4rem; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--gold); }
+    .timeline-date { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.15rem; font-family: 'Inter', sans-serif; }
+    .timeline-title { font-size: 0.98rem; color: var(--navy); margin-bottom: 0.25rem; }
+    .timeline-desc { font-size: 0.86rem; color: var(--muted); }
+
+    /* IBR */
+    .ibr-wrap { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0; align-items: stretch; margin-bottom: 2rem; }
+    .ibr-card { border-radius: 8px; padding: 1.8rem; }
+    .ibr-identity { background: var(--navy); color: var(--white); }
+    .ibr-brand { background: var(--gold); color: var(--navy); }
+    .ibr-reputation { background: var(--navy2); color: var(--white); }
+    .ibr-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: var(--gold); padding: 0 0.5rem; }
+    .ibr-label { font-family: 'Inter', sans-serif; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.65; margin-bottom: 0.6rem; }
+    .ibr-card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .ibr-card p { font-size: 0.84rem; opacity: 0.9; line-height: 1.6; }
+
+    /* VIDEO */
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; box-shadow: 0 20px 60px rgba(27,42,74,0.2); }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    /* PORTFOLIO */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+    .portfolio-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: box-shadow 0.25s, transform 0.25s; }
+    .portfolio-card:hover { box-shadow: 0 16px 48px rgba(27,42,74,0.12); transform: translateY(-3px); }
+    .portfolio-card-img { height: 180px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .portfolio-card-img.dark-navy { background: var(--navy); }
+    .portfolio-card-img.dark-navy2 { background: var(--navy2); }
+    .portfolio-card-img.img-fill img { width: 100%; height: 100%; object-fit: cover; }
+    .portfolio-card-img span { font-size: 3.2rem; }
+    .portfolio-card-body { padding: 1.5rem; }
+    .portfolio-card-type { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.3rem; }
+    .portfolio-attribution { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.5rem; font-style: italic; }
+    .portfolio-card h3 { font-size: 1.02rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .ccr-block { margin-top: 1rem; }
+    .ccr-item { margin-bottom: 0.6rem; }
+    .ccr-label { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.15rem; }
+    .ccr-text { font-size: 0.85rem; color: var(--muted); }
+    .portfolio-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.8rem; }
+
+    /* TABLEAU GALLERY */
+    .tableau-section { margin-top: 3rem; }
+    .tableau-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.5rem; }
+    .tableau-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: box-shadow 0.2s; }
+    .tableau-card:hover { box-shadow: 0 8px 24px rgba(27,42,74,0.12); }
+    .tableau-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .tableau-card-body { padding: 0.9rem; }
+    .tableau-card-title { font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 0.3rem; font-family: 'Inter', sans-serif; }
+    .tableau-card-claim { font-size: 0.76rem; color: var(--muted); }
+
+    /* RESUME */
+    .resume-wrap { max-width: 820px; margin: 0 auto; }
+    .resume-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--gold); }
+    .resume-header h2 { font-size: 2rem; color: var(--navy); }
+    .resume-contact { font-size: 0.88rem; color: var(--muted); margin-top: 0.4rem; }
+    .resume-contact a { color: var(--gold); }
+    .resume-section { margin-bottom: 1.8rem; }
+    .resume-section-title { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 0.9rem; }
+    .resume-item { margin-bottom: 1.1rem; }
+    .resume-item-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.4rem; }
+    .resume-item-title { font-weight: 600; color: var(--navy); font-size: 0.93rem; }
+    .resume-item-sub { font-size: 0.83rem; color: var(--muted); }
+    .resume-item-date { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+    .resume-item ul { margin: 0.3rem 0 0 1.1rem; }
+    .resume-item li { font-size: 0.86rem; color: #3a4a5c; margin-bottom: 2px; }
+    .skills-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.5rem; }
+
+    /* CONTACT */
+    #contact { background: var(--navy); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-left h2 { color: var(--white); }
+    .contact-left p { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; font-size: 0.97rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+    .contact-link { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.8); font-size: 0.92rem; padding: 0.9rem 1.1rem; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; transition: all 0.2s; }
+    .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+    .contact-link-icon { font-size: 1.2rem; width: 24px; text-align: center; }
+    .contact-form { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 2rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-bottom: 0.35rem; font-weight: 500; letter-spacing: 0.04em; }
+    .form-group input, .form-group textarea { width: 100%; padding: 9px 13px; border-radius: 4px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.88rem; transition: border-color 0.2s; }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 95px; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+
+    /* FOOTER */
+    footer { background: #0F1B35; color: rgba(255,255,255,0.35); text-align: center; padding: 1.5rem; font-size: 0.78rem; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-inner, .bio-grid, .comms-grid, .wep-grid, .growth-grid, .contact-grid { grid-template-columns: 1fr; }
+      .values-grid, .portfolio-grid { grid-template-columns: 1fr; }
+      .scores-row { grid-template-columns: repeat(3, 1fr); }
+      .ibr-wrap { grid-template-columns: 1fr; }
+      .ibr-arrow { transform: rotate(90deg); padding: 0.5rem 0; }
+      .tableau-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-photo { width: 240px; height: 300px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 500px) {
+      .tableau-grid { grid-template-columns: 1fr; }
+      .scores-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Jake <span>Radack</span></div>
+    <ul class="nav-links">
+      <li><a href="#bio">About</a></li>
+      <li><a href="#persona">Persona</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="https://www.linkedin.com/in/jake-radack-1132b6384/" target="_blank">LinkedIn</a></li>
+      <li><a href="#contact" class="nav-cta">Connect</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">Eller College of Management · University of Arizona</p>
+        <h1 class="hero-name">Jake<br>Radack</h1>
+        <p class="hero-title">Accounting Major &nbsp;·&nbsp; CPA Candidate &nbsp;·&nbsp; Aspiring Big 4 Auditor</p>
+        <p class="hero-tagline">Turning complexity into clarity, one audit at a time.</p>
+        <p style="font-family:'Inter',sans-serif;font-size:0.82rem;color:rgba(255,255,255,0.5);letter-spacing:0.06em;margin-bottom:2rem;">Actively pursuing a Big 4 audit internship &nbsp;·&nbsp; Deloitte &nbsp;·&nbsp; PwC &nbsp;·&nbsp; EY &nbsp;·&nbsp; KPMG</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;max-width:440px;">
+          <div class="hero-stat">
+            <span class="hero-stat-num">3.7</span>
+            <span class="hero-stat-label">GPA</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" style="font-size:1.1rem;line-height:2;">Dean's</span>
+            <span class="hero-stat-label">List</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num" style="font-size:1rem;line-height:2;">MAcc</span>
+            <span class="hero-stat-label">May 2028</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;">
+        <img src="Jake Radack Professional Photo.jpg" alt="Jake Radack" class="hero-photo"
+          onerror="this.outerHTML='<div style=\'width:280px;height:380px;background:rgba(255,255,255,0.05);border:3px solid rgba(184,145,42,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:5rem;margin:0 auto;\'>👤</div>'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio" class="section">
+  <div class="container">
+    <p class="section-label">Professional Biography</p>
+    <h2 class="section-heading">From Blueprints to Balance Sheets</h2>
+    <div class="divider"></div>
+    <div class="bio-grid">
+      <div class="bio-text">
+        <p>Most people arrive at accounting by following a clear path. I arrived by abandoning a different one.</p>
+        <p>I enrolled at the University of Arizona as an architecture major. One semester in, I stepped back, looked honestly at the fit, and dropped it. That decision brought me to the Eller College of Management, where accounting fit my strengths in a way architecture never had. What drew me in was familiar: structure, precision, and work where getting the answer right matters. I'm finishing my degree with a 3.69 GPA, Dean's List recognition, and a clear target: Big 4 audit, CPA track.</p>
+        <p>Outside the classroom, I built my professional foundation in high-volume hospitality. At the JW Marriott's <em>Tia Carmen</em> restaurant, I coordinated service for 500+ guests a night and trained incoming staff. Working fast under pressure, communicating clearly when stakes are high, being someone the team counts on: those habits transfer.</p>
+        <p>My goal is to become the auditor who doesn't just find what the numbers say, but helps the people around me understand what they mean and what to do next.</p>
+        <div class="dreaded-box">
+          <h4>The Case for Flexibility</h4>
+          <p>I know what the natural question is: does this person follow through? My answer is that dropping architecture <em>was</em> the follow-through, based on an honest assessment of where my strengths actually fit, rather than staying in the wrong place because I'd already started. The same willingness to course-correct when the evidence is clear is what you want in someone reviewing financial statements for you.</p>
+        </div>
+      </div>
+      <div>
+        <div class="bio-card">
+          <h4>At a Glance</h4>
+          <ul class="bio-list">
+            <li>University of Arizona · Eller College of Management</li>
+            <li>Major: Accounting (BS, May 2027)</li>
+            <li>GPA: 3.69 · Dean's List · Wildcat Recognition Scholar</li>
+            <li>Target: Big 4 Audit Internship / CPA Track</li>
+            <li>Tucson, Arizona</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>Involvement</h4>
+          <ul class="bio-list">
+            <li>Eller Sales Club — Active Member</li>
+            <li>Investment Club</li>
+            <li>Theta Xi Fraternity — Philanthropy &amp; Health Chair</li>
+            <li>AZ Mastiff Rescue Volunteer</li>
+            <li>Intramural Soccer &amp; Softball</li>
+          </ul>
+        </div>
+        <div class="bio-card">
+          <h4>Why Audit Specifically</h4>
+          <p style="font-size:0.88rem;color:rgba(255,255,255,0.8);line-height:1.65;">I have stood in front of a client panel in class, walked through our analysis, and had to defend every number. That experience made it real for me. Audit is where the answer has to be right, and where you have to stand behind it and explain it clearly to someone who wasn't there when you did the work. That combination is exactly what I want to build a career on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL PERSONA EVOLUTION -->
+<section id="persona" class="section section-alt">
+  <div class="container">
+    <p class="section-label">Professional Persona Evolution</p>
+    <h2 class="section-heading">The Architecture of My Professional Identity</h2>
+    <div class="divider"></div>
+    <p class="section-subhead">Every claim in this section is backed by three independent sources. A structured self-inventory assessed my communication style, work preferences, and motivators. A professional reputation survey asked six colleagues, including former supervisors and mentors, to rate my communication tendencies and select adjectives that describe me, all anonymously. Anonymous team evaluations from three graded presentations this semester rated my effort, work quality, and contribution. Self-assessments are noted as such. External feedback is always sourced.</p>
+
+    <div class="persona-tabs">
+      <button class="persona-tab active" onclick="showTab('values', this)">
+        <span class="tab-num">01</span>
+        <span class="tab-title">What I Stand For</span>
+        <span class="tab-desc">Core values, backed by three data sources</span>
+      </button>
+      <button class="persona-tab" onclick="showTab('comms', this)">
+        <span class="tab-num">02</span>
+        <span class="tab-title">What the Data Taught Me</span>
+        <span class="tab-desc">How others see me vs. how I see myself</span>
+      </button>
+      <button class="persona-tab" onclick="showTab('team', this)">
+        <span class="tab-num">03</span>
+        <span class="tab-title">Measured by My Team</span>
+        <span class="tab-desc">Three phases of anonymous teammate reviews</span>
+      </button>
+      <button class="persona-tab" onclick="showTab('growth', this)">
+        <span class="tab-num">04</span>
+        <span class="tab-title">Evidence of Growth</span>
+        <span class="tab-desc">Career timeline and professor evaluation</span>
+      </button>
+      <button class="persona-tab" onclick="showTab('ibr', this)">
+        <span class="tab-num">05</span>
+        <span class="tab-title">Building a Reputation</span>
+        <span class="tab-desc">Identity, brand, and reputation arc</span>
+      </button>
+      <button class="persona-tab" onclick="showTab('video', this)">
+        <span class="tab-num">06</span>
+        <span class="tab-title">In My Own Words</span>
+        <span class="tab-desc">Professional persona video</span>
+      </button>
+    </div>
+
+    <!-- CORE VALUES -->
+    <div class="persona-panel active" id="tab-values">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;max-width:700px;">Each value below is cross-referenced across three independent sources: a self-inventory on communication style and work preferences, a reputation survey completed anonymously by six colleagues who have worked with me, and anonymous team evaluations from three graded business presentations this semester. When the same trait shows up across all three independently, it counts.</p>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <h3>Structure &amp; Clarity</h3>
+          <p>On a structured self-inventory, I rated financial outcomes and sound decision-making as my top two motivators. Both point to the same thing: I do my best work when the structure is clear and the stakes are real.</p>
+          <p class="value-evidence">Self-assessment: top motivators: Financial Outcomes + Decision-Making</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h3>Dependability</h3>
+          <p>Effort 100%. Work quality 99.75%. Both from anonymous team member evaluations in the final assessment phase. 67% of professionals surveyed independently chose "Hard-Working."</p>
+          <p class="value-evidence">Final team evaluation: Effort 100%, Quality 99.75% · Professional survey: "Hard-Working" (67%)</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📊</div>
+          <h3>Accuracy Under Pressure</h3>
+          <p>Teammates rated my work 4/4 for accuracy requiring little to no editing, under deadline. 67% of professionals surveyed independently chose "Driven" and "Competitive."</p>
+          <p class="value-evidence">Team evaluation: accuracy 4/4 · Professional survey: "Driven" + "Competitive" (67%)</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💬</div>
+          <h3>Communication That Lands</h3>
+          <p>"Exceeds Expectations" in Delivery and Professional Credibility from my professor. 83% of professionals surveyed called me an "Idea-Generator." The work isn't done until it's communicated.</p>
+          <p class="value-evidence">Professor evaluation: "Exceeds Expectations" (Delivery + Credibility) · Professional survey: "Idea-Generator" (83%)</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📈</div>
+          <h3>Growth Orientation</h3>
+          <p>Raised my effort score from below team average to 100% across three assessment phases. 67% of professionals surveyed selected "Growth-Oriented" without prompting.</p>
+          <p class="value-evidence">Professional survey: "Growth-Oriented" (67%) · Effort arc: below average to 100%</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">👥</div>
+          <h3>Team Before Self</h3>
+          <p>Relationship-building is my strongest documented work preference. In Phase 1, 75% of teammates rated my contribution above the team average. Across all three assessment phases combined, I earned 94% of the total possible contribution scores.</p>
+          <p class="value-evidence">Work preference: Relationships (strongest, score 3.0/4) · Team evaluation contribution: 17/18</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COMMUNICATION STYLE -->
+    <div class="persona-panel" id="tab-comms">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;max-width:720px;">I rated my own communication style through a structured self-assessment. Six professionals who have worked with me rated me separately, anonymously, using the same tool. The chart below shows every individual response plotted on two axes. Each dot is a real data point, not an average.</p>
+      <div class="comms-grid">
+        <div>
+          <div class="style-plot">
+            <h4 style="font-size:0.95rem;color:var(--navy);margin-bottom:0.5rem;">Communication Style: How I See Myself vs. How Others See Me</h4>
+            <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.8rem;">Each dot = one person's assessment. Navy = my self-rating. Gold = a colleague's rating.</p>
+            <div class="quadrant-grid" style="position:relative;">
+              <!-- Axis labels -->
+              <div style="position:absolute;top:50%;left:2px;transform:translateY(-50%);font-size:0.65rem;color:var(--muted);font-weight:600;writing-mode:vertical-rl;text-orientation:mixed;transform:translateY(-50%) rotate(180deg);line-height:1.2;">People-Focused</div>
+              <div style="position:absolute;top:50%;right:2px;transform:translateY(-50%);font-size:0.65rem;color:var(--muted);font-weight:600;writing-mode:vertical-rl;text-orientation:mixed;line-height:1.2;">Task-Focused</div>
+              <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:0.65rem;color:var(--muted);font-weight:600;white-space:nowrap;">Reserved</div>
+              <div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:0.65rem;color:var(--muted);font-weight:600;white-space:nowrap;">Assertive</div>
+              <!-- Quadrant dividers (no labels) -->
+              <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(0,0,0,0.1);"></div>
+              <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,0,0,0.1);"></div>
+              <!-- Jake SPI dot (navy, larger) -->
+              <div class="plot-dot dot-self" style="left:33.3%;top:55.6%;" title="Jake (self-assessment)"></div>
+              <!-- 6 PRS respondent dots (gold) -->
+              <div class="plot-dot dot-others" style="left:55.6%;top:11.1%;" title="Colleague 1"></div>
+              <div class="plot-dot dot-others" style="left:77.8%;top:22.2%;" title="Colleague 2"></div>
+              <div class="plot-dot dot-others" style="left:33.3%;top:44.4%;" title="Colleague 3"></div>
+              <div class="plot-dot dot-others" style="left:55.6%;top:44.4%;" title="Colleague 4"></div>
+              <div class="plot-dot dot-others" style="left:66.7%;top:55.6%;" title="Colleague 5"></div>
+              <div class="plot-dot dot-others" style="left:55.6%;top:66.7%;" title="Colleague 6"></div>
+            </div>
+            <div class="plot-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--navy);width:14px;height:14px;border-radius:50%;"></div> My self-rating</div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--gold);width:10px;height:10px;border-radius:50%;"></div> Colleague ratings (6 individuals)</div>
+            </div>
+          </div>
+
+          <div class="insight-box" style="margin-top:1.2rem;">
+            <h4>What the Chart Shows</h4>
+            <p>I rated myself as more reserved and internally focused than the people who work with me do. Five out of six colleagues placed me in the more outgoing, assertive half of the chart. The gap is significant and consistent: the people around me see more confidence and energy than I project in my own self-assessment. That gives me the confidence to lean into the leadership presence others already see in me.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:0.5rem;">How I Describe Myself vs. How Others Describe Me</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">I selected adjectives from a structured list. Colleagues chose from the same list. Below: where we aligned and where I underestimated myself.</p>
+
+          <!-- Adjective comparison: two-column visual layout -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;">
+            <div>
+              <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.6rem;">Strengths Others Recognized First</p>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#FBF4E3;border-radius:4px;"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Leadership Presence</span><span style="font-size:0.72rem;color:#7A5C10;font-weight:700;">5 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#FBF4E3;border-radius:4px;"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Idea Generator</span><span style="font-size:0.72rem;color:#7A5C10;font-weight:700;">5 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#FBF4E3;border-radius:4px;"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Self-Confident</span><span style="font-size:0.72rem;color:#7A5C10;font-weight:700;">4 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#FBF4E3;border-radius:4px;"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Growth-Oriented</span><span style="font-size:0.72rem;color:#7A5C10;font-weight:700;">4 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#FBF4E3;border-radius:4px;"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Even-Tempered</span><span style="font-size:0.72rem;color:#7A5C10;font-weight:700;">4 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#FBF4E3;border-radius:4px;"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Strong with Numbers</span><span style="font-size:0.72rem;color:#7A5C10;font-weight:700;">5 of 6</span></div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.6rem;">Agreed on by Both</p>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:var(--accent);border-radius:4px;border-left:3px solid var(--navy);"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Hard-Working</span><span style="font-size:0.72rem;color:var(--muted);font-weight:700;">4 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:var(--accent);border-radius:4px;border-left:3px solid var(--navy);"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Social</span><span style="font-size:0.72rem;color:var(--muted);font-weight:700;">4 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:var(--accent);border-radius:4px;border-left:3px solid var(--navy);"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Competitive</span><span style="font-size:0.72rem;color:var(--muted);font-weight:700;">4 of 6</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:var(--accent);border-radius:4px;border-left:3px solid var(--navy);"><span style="font-size:0.82rem;font-weight:600;color:var(--navy);">Well-Rounded</span><span style="font-size:0.72rem;color:var(--muted);font-weight:700;">3 of 6</span></div>
+              </div>
+              <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-top:1rem;margin-bottom:0.6rem;">My Self-Rating Only</p>
+              <div style="display:flex;flex-direction:column;gap:0.4rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#EAF7EA;border-radius:4px;border-left:3px solid #1A5C1A;"><span style="font-size:0.82rem;font-weight:600;color:#1A5C1A;">Calm</span><span style="font-size:0.72rem;color:#1A5C1A;font-weight:700;">Self only</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0.7rem;background:#EAF7EA;border-radius:4px;border-left:3px solid #1A5C1A;"><span style="font-size:0.82rem;font-weight:600;color:#1A5C1A;">Trusting</span><span style="font-size:0.72rem;color:#1A5C1A;font-weight:700;">Self only</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-box" style="background:#E8F5FF;border-left-color:#1B2A4A;">
+            <h4 style="color:#1B2A4A;">What I'm Doing About It</h4>
+            <p style="color:#1B2A4A;">Presenting conclusions with the confidence others already see in me instead of leading with caveats. Asking questions before jumping to analysis, because one colleague noted directly that people respond better to being understood than being impressed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM CULTURE -->
+    <div class="persona-panel" id="tab-team">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;max-width:720px;">Teammates rated me anonymously across three separate reviews this semester. They scored my effort, my listening, my work quality, and my contribution, without seeing each other's scores. The data below is their assessment, not mine.</p>
+
+      <!-- Progress Arc -->
+      <div style="margin-bottom:2.5rem;">
+        <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.8rem;">Effort Score Arc — Three Anonymous Assessment Phases</p>
+        <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center;max-width:680px;">
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid #B8912A44;border-radius:8px;padding:1.2rem;text-align:center;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.4rem;">Phase 1 · Feb 4</div>
+            <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:#7A5C10;line-height:1;">81<span style="font-size:1.1rem;">%</span></div>
+            <div style="font-size:0.7rem;color:#7A5C10;font-weight:600;margin-top:0.2rem;">Below team avg</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;font-style:italic;">"Can be less indecisive"</div>
+          </div>
+          <div style="text-align:center;padding:0 0.8rem;color:var(--gold);font-size:1.4rem;">→</div>
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:8px;padding:1.2rem;text-align:center;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:0.4rem;">Phase 2 · Feb 18</div>
+            <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:#3A6630;line-height:1;">91.75<span style="font-size:1.1rem;">%</span></div>
+            <div style="font-size:0.7rem;color:#3A6630;font-weight:600;margin-top:0.2rem;">Significant jump</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;font-style:italic;">"Stresses out — in a good way"</div>
+          </div>
+          <div style="text-align:center;padding:0 0.8rem;color:var(--gold);font-size:1.4rem;">→</div>
+          <div style="background:var(--navy);border:1px solid var(--navy);border-top:3px solid var(--gold);border-radius:8px;padding:1.2rem;text-align:center;">
+            <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.5);margin-bottom:0.4rem;">Phase 3 · Mar 4</div>
+            <div style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold);line-height:1;">100<span style="font-size:1.1rem;">%</span></div>
+            <div style="font-size:0.7rem;color:var(--gold);font-weight:600;margin-top:0.2rem;">Perfect score</div>
+            <div style="font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:0.5rem;font-style:italic;">4/4 on all behavioral metrics</div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.8rem;max-width:620px;">Received critical feedback in Phase 1. Improved immediately. By Phase 3: perfect effort score, 4/4 on listening, 4/4 on all behavioral ratings, and 99.75% on work quality. Aggregate contribution across all three phases: 17/18.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:1rem;">What Teammates Said</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Direct quotes from anonymous team member assessments on business presentations, Spring 2026.</p>
+          <div class="quote-card">
+            <p class="quote-text">Great communicator and has great vision for how the presentation will play out. I feel he's always two steps ahead, ready for what is next to come.</p>
+            <p class="quote-type quote-reinforce">✓ Team Member Assessment</p>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">Jake has always been a great leader, collaborator and driven to succeed. I have no doubt he will continue to grow and learn throughout his journey.</p>
+            <p class="quote-type quote-reinforce">✓ Professional Contact</p>
+          </div>
+          <div class="quote-card">
+            <p class="quote-text">Jake has a very pleasant, even charming demeanor and presents himself as someone you want to engage with and with whom you are predisposed to trust.</p>
+            <p class="quote-type quote-reinforce">✓ Professional Contact</p>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:1rem;">How My Working Style Fits Team Environments</h3>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">My strongest work environment preferences, relationship-building and meeting deadlines, align directly with how teammates described working with me.</p>
+          <div style="display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="padding:0.9rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <div style="font-size:0.83rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem;">Relationship-first orientation</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Rated as my strongest preference. Reflected in teammate feedback: "charming demeanor," "you want to engage with."</div>
+            </div>
+            <div style="padding:0.9rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <div style="font-size:0.83rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem;">Deadline-driven work style</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Strong preference for punctuality and structure. Delivered accurate work requiring little or no edits, per team member assessments.</div>
+            </div>
+            <div style="padding:0.9rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <div style="font-size:0.83rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem;">Comfortable with open debate</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Rated above midpoint on preference for voicing and hearing different opinions. Reinforced by "takes the lead in meetings" in Phase 2 feedback.</div>
+            </div>
+            <div style="padding:0.9rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <div style="font-size:0.83rem;font-weight:600;color:var(--navy);margin-bottom:0.2rem;">Responds to feedback constructively</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Received critical feedback in Phase 1. Improved measurably in Phase 2. Reached perfect scores by Phase 3, all without a conversation, just the data.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROWTH MINDSET -->
+    <div class="persona-panel" id="tab-growth">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;max-width:720px;">Growth is documented here, not claimed. Three rounds of anonymous teammate reviews, a professor evaluation from Spring 2026, and a career decision made at age 18 all point in the same direction: receive feedback, adjust, improve.</p>
+      <div class="growth-grid">
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:1.2rem;">Career Timeline</h3>
+          <div class="growth-timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <p class="timeline-date">Fall 2022</p>
+              <h4 class="timeline-title">Chose a Different Path</h4>
+              <p class="timeline-desc">Left architecture after one semester. Not failure; honest self-assessment. Recognized that analytical problem-solving had a better home in business. Enrolled at Eller College of Management.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <p class="timeline-date">2022–2023</p>
+              <h4 class="timeline-title">Earned Trust Under Pressure</h4>
+              <p class="timeline-desc">Promoted through three roles at Tia Carmen / JW Marriott. Trained new staff. Managed service for 500+ guests nightly. Learned that consistent reliability earns advancement faster than occasional excellence.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <p class="timeline-date">2023–Present</p>
+              <h4 class="timeline-title">Committed to Accounting</h4>
+              <p class="timeline-desc">Declared Accounting major. Dean's List. Completed intermediate financial accounting, applied GAAP frameworks to real 10-K analysis. GPA: 3.69.</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <p class="timeline-date">Spring 2026</p>
+              <h4 class="timeline-title">Acted on the Data</h4>
+              <p class="timeline-desc">Received below-average effort score in Phase 1. Hit 100% by Phase 3. Learned from professional survey that others see more confidence and leadership than I project, and began applying that deliberately.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;color:var(--navy);margin-bottom:0.6rem;">Professor Evaluation — Spring 2026</h3>
+          <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.9rem;">Client Communication Plan presentation (47.4/50 pts). Evaluated by Prof. Amber Richard, MBA MEd MLS, Senior Lecturer and Chief of Staff, Eller College.</p>
+
+          <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.5rem;">Jake's Individual Scores</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <span style="font-size:0.84rem;color:var(--text);">Delivery of Content</span>
+              <span class="tag tag-gold">Exceeds Expectations</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <span style="font-size:0.84rem;color:var(--text);">Professional Credibility</span>
+              <span class="tag tag-gold">Exceeds Expectations</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;">
+              <span style="font-size:0.84rem;color:var(--text);">Error Interference</span>
+              <span class="tag tag-gold">Exceeds Expectations</span>
+            </div>
+          </div>
+
+          <p style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.5rem;">Team Presentation Scores</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+              <span style="font-size:0.84rem;color:var(--text);">Visual Design</span>
+              <span class="tag tag-gold">Exceeds Expectations</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+              <span style="font-size:0.84rem;color:var(--text);">Critical Thinking</span>
+              <span class="tag tag-green">High Meets Expectations</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+              <span style="font-size:0.84rem;color:var(--text);">Logic &amp; Reasoning</span>
+              <span class="tag tag-green">High Meets Expectations</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+              <span style="font-size:0.84rem;color:var(--text);">Structural Coherence</span>
+              <span class="tag tag-green">High Meets Expectations</span>
+            </div>
+          </div>
+
+          <div style="padding:1rem 1.2rem;background:rgba(184,145,42,0.08);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;color:var(--text);font-size:0.83rem;font-style:italic;line-height:1.6;">
+            "Congratulations on reaching the Client Communication Plan presentation mid-point milestone! There are many strengths to celebrate and some opportunities to leverage those strengths to even greater success."
+            <div style="margin-top:0.5rem;font-style:normal;font-size:0.74rem;color:var(--muted);">— Prof. Amber Richard, MBA MEd MLS · Eller College BCOM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IDENTITY → BRAND → REPUTATION -->
+    <div class="persona-panel" id="tab-ibr">
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;max-width:720px;">Most candidates describe who they want to be. This section shows who I already am, documented by peers, colleagues, and a professor, and what I am actively doing to make my self-presentation match what others already see.</p>
+
+      <!-- Desired vs. Dreaded Image Box -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+        <div style="padding:1.2rem 1.4rem;background:#E8F5FF;border:1px solid #C3D9EE;border-left:4px solid var(--navy);border-radius:0 8px 8px 0;">
+          <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--navy);margin-bottom:0.5rem;">The Professional Image I'm Building</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.3rem;">
+            <li style="font-size:0.84rem;color:#1B3A5C;">✓ Analytically sharp and detail-oriented</li>
+            <li style="font-size:0.84rem;color:#1B3A5C;">✓ Confident presenter: conclusions first, then data</li>
+            <li style="font-size:0.84rem;color:#1B3A5C;">✓ Reliable team contributor who improves under feedback</li>
+            <li style="font-size:0.84rem;color:#1B3A5C;">✓ Professional presence that earns trust quickly</li>
+          </ul>
+        </div>
+        <div style="padding:1.2rem 1.4rem;background:#FFF8F0;border:1px solid #D4A843;border-left:4px solid var(--gold);border-radius:0 8px 8px 0;">
+          <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#7A5C10;margin-bottom:0.5rem;">The Image I'm Working to Strengthen</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:0.3rem;">
+            <li style="font-size:0.84rem;color:#5a4010;">↑ Projecting the confidence colleagues already see in the data</li>
+            <li style="font-size:0.84rem;color:#5a4010;">↑ Stepping into opportunities before being asked</li>
+            <li style="font-size:0.84rem;color:#5a4010;">↑ Leading with conclusions, backed by evidence</li>
+          </ul>
+          <p style="font-size:0.74rem;color:#7A5C10;margin-top:0.6rem;font-style:italic;">Source: Direct quote from professional survey feedback. "Can be less indecisive" (team member assessment, Phase 1).</p>
+        </div>
+      </div>
+
+      <!-- IBR Cards -->
+      <div class="ibr-wrap">
+        <div class="ibr-card ibr-identity">
+          <div class="ibr-label">Identity · Who I Am</div>
+          <h3>The Structure-Seeker</h3>
+          <p>Driven by financial outcomes and sound decision-making. Dependable, detail-oriented, and prepared before I speak to anything.</p>
+        </div>
+        <div class="ibr-arrow">→</div>
+        <div class="ibr-card ibr-brand">
+          <div class="ibr-label">Brand · What I Stand For</div>
+          <h3>Accurate. Clear. Reliable.</h3>
+          <p>Sharp with financial data. Clear in how I explain it. Consistently dependable: the person you can trust on deadline-driven work.</p>
+        </div>
+        <div class="ibr-arrow" style="color:var(--navy);">→</div>
+        <div class="ibr-card ibr-reputation">
+          <div class="ibr-label">Reputation · How I'm Known</div>
+          <h3>Two Steps Ahead</h3>
+          <p>Teammates say I'm "always two steps ahead." Professor awarded "Exceeds Expectations" in Professional Credibility. Six professional contacts: driven, leaderlike, strong with numbers.</p>
+        </div>
+      </div>
+
+      <!-- Closing the Gap Actions -->
+      <div style="margin-top:2rem;">
+        <h3 style="font-size:1rem;color:var(--navy);margin-bottom:1rem;">Three Actions to Close the Gap</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:8px;padding:1.3rem;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem;">Ask Before Analyzing</div>
+            <p style="font-size:0.83rem;color:var(--muted);line-height:1.65;">Professional survey feedback: "People are more interested in you learning about them than in them learning about you." In every meeting, one substantive question before I offer my own analysis.</p>
+            <p style="font-size:0.72rem;color:var(--gold);font-weight:600;margin-top:0.6rem;">Source: Professional feedback survey</p>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:8px;padding:1.3rem;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem;">Step Up Without Being Asked</div>
+            <p style="font-size:0.83rem;color:var(--muted);line-height:1.65;">Professional survey: "Volunteering or taking unrequired initiative when a need arises will help you progress faster." One opportunity per week to act before being assigned, in coursework, in leadership roles, or at work.</p>
+            <p style="font-size:0.72rem;color:var(--gold);font-weight:600;margin-top:0.6rem;">Source: Professional feedback survey</p>
+          </div>
+          <div style="background:var(--white);border:1px solid var(--border);border-top:3px solid var(--gold);border-radius:8px;padding:1.3rem;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem;">Lead With Confidence, Not Caveats</div>
+            <p style="font-size:0.83rem;color:var(--muted);line-height:1.65;">67% of professional contacts selected "Self-Confident" and "Leadership Presence" to describe me, words I did not select for myself. Practicing conclusions-first delivery. The data already justifies it.</p>
+            <p style="font-size:0.72rem;color:var(--gold);font-weight:600;margin-top:0.6rem;">Source: Adjective comparison · Professor evaluation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="persona-panel" id="tab-video">
+      <div style="max-width:800px;margin:0 auto;">
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem;text-align:center;">I recorded a short video walking through my path from architecture to accounting, the professional experiences that shaped who I am, and why Big 4 audit is the right fit for where I am headed.</p>
+        <div style="background:var(--navy);border-radius:12px;padding:3rem 2rem;text-align:center;border:1px solid rgba(184,145,42,0.25);">
+          <div style="font-size:3.5rem;margin-bottom:1.2rem;">▶</div>
+          <h3 style="color:var(--white);font-size:1.3rem;margin-bottom:0.6rem;font-family:'Playfair Display',serif;">Jake Radack — Professional Persona Video</h3>
+          <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;margin-bottom:1.8rem;">My story, my path, and why accounting is the right fit, in my own words.</p>
+          <a href="https://www.youtube.com/watch?v=VYPUMFzoOz8" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:1rem;padding:14px 36px;display:inline-block;">Watch on YouTube →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;">
+          <div style="text-align:center;padding:1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:0.3rem;">The Pivot</div>
+            <p style="font-size:0.78rem;color:var(--muted);">Architecture → Accounting and why the detour was the point</p>
+          </div>
+          <div style="text-align:center;padding:1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:0.3rem;">The Fit</div>
+            <p style="font-size:0.78rem;color:var(--muted);">Why audit: accountability, teamwork, and accuracy that matters</p>
+          </div>
+          <div style="text-align:center;padding:1rem;background:var(--white);border:1px solid var(--border);border-radius:6px;">
+            <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:0.3rem;">The Goal</div>
+            <p style="font-size:0.78rem;color:var(--muted);">CPA, Big 4 internship, and a career built on trusted analysis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section">
+  <div class="container">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-heading">Work That Speaks for Itself</h2>
+    <div class="divider"></div>
+    <p class="section-subhead">Each work sample below is selected to demonstrate a specific skill that Big 4 audit teams depend on. For each piece, I have provided the context in which it was created, the claims it supports about my professional capabilities, and my reasoning for why it is relevant to my target audience.</p>
+
+    <div class="portfolio-grid">
+
+      <!-- Costco 10K -->
+      <div class="portfolio-card">
+        <div class="portfolio-card-img img-fill">
+          <img src="costco-cover-1.png" alt="Costco 10-K Financial Analysis Cover" style="width:100%;height:100%;object-fit:cover;object-position:top;" />
+        </div>
+        <div class="portfolio-card-body">
+          <p class="portfolio-card-type">ACCT 400A · Intermediate Financial Accounting</p>
+          <p class="portfolio-attribution">👤 My individual contribution: sole author of the written analysis; collaborated with Mason Grohe on financial data extraction and formatting.</p>
+          <h3>Costco 2025 10-K Financial Statement Analysis</h3>
+          <div class="ccr-block">
+            <div class="ccr-item">
+              <p class="ccr-label">Context</p>
+              <p class="ccr-text">Created for Intermediate Financial Accounting (ACCT 400A) to demonstrate proficiency in navigating a real public company's annual 10-K filing and applying GAAP frameworks to analyze financial performance.</p>
+            </div>
+            <div class="ccr-item">
+              <p class="ccr-label">Claims</p>
+              <p class="ccr-text">Demonstrates the ability to analyze income statement format and revenue recognition policies, compute and interpret vertical analysis and profitability trends across three fiscal years, and evaluate liquidity and solvency ratios in the context of a company's specific business model.</p>
+            </div>
+            <div class="ccr-item">
+              <p class="ccr-label">Reasoning</p>
+              <p class="ccr-text">Reading a real 10-K for the first time is different from a textbook problem. There's no answer key, no guided questions, just a 100+ page filing and the judgment to know what matters. Working through Costco's taught me to distinguish between what a company reports and what the numbers actually imply. Navigating ambiguity in primary source documents and drawing defensible conclusions is exactly what I want to build a career on. My teammate handled the data extraction; I wrote the analysis. That division of labor was intentional, and it shows I can own the interpretive work independently.</p>
+            </div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="tag">10-K Analysis</span><span class="tag">Revenue Recognition</span>
+            <span class="tag">Vertical Analysis</span><span class="tag">Ratio Analysis</span><span class="tag">GAAP</span>
+          </div>
+          <div style="margin-top:1.2rem;">
+            <a href="Costco 10K and Financial Statment Analysis Project.pdf" download class="btn btn-outline" style="font-size:0.82rem;padding:9px 20px;">⬇ Download Full Analysis (PDF)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizon Organic -->
+      <div class="portfolio-card">
+        <div class="portfolio-card-img img-fill">
+          <img src="horizon-cover-1.png" alt="Horizon Organic Client Communication Plan Cover" style="width:100%;height:100%;object-fit:cover;object-position:center;" />
+        </div>
+        <div class="portfolio-card-body">
+          <p class="portfolio-card-type">Business Communication · Team Project</p>
+          <p class="portfolio-attribution">👥 Team project with Ria Komatireddy, Zander Hemmesch, Jihane Salmi, and Raymond Siqueiros. My individual contributions: TikTok influencer strategy and visual design of my slides. All individual presentation scores were mine alone.</p>
+          <h3>Horizon Organic: Client Communication Plan</h3>
+          <div class="ccr-block">
+            <div class="ccr-item">
+              <p class="ccr-label">Context</p>
+              <p class="ccr-text">A team communication strategy developed for Horizon Organic dairy and presented live to a client panel scored by Professor Amber Richard. My section covered how Horizon could use TikTok influencers to shift consumer awareness beyond their core milk product, and I designed all of my own slides.</p>
+            </div>
+            <div class="ccr-item">
+              <p class="ccr-label">Claims</p>
+              <p class="ccr-text">Shows I can build a data-backed communication strategy for a real client, present it clearly under pressure, and design slides that support the message. My professor gave me "Exceeds Expectations" in Delivery, Professional Credibility, and Error Interference individually.</p>
+            </div>
+            <div class="ccr-item">
+              <p class="ccr-label">Reasoning</p>
+              <p class="ccr-text">For my section, I had to figure out not just what to say, but how to make Horizon's case land with an audience that did not already believe it. I built the argument from data, structured it so each slide had one clear point, and presented it in front of a real client panel. That process, building a clear case from evidence and delivering it to someone who needs to be convinced, is something I want to do every day in audit.</p>
+            </div>
+          </div>
+          <div class="portfolio-tags">
+            <span class="tag">Client Strategy</span><span class="tag">TikTok Influencer Strategy</span>
+            <span class="tag">Visual Design</span><span class="tag tag-gold">47.4 / 50</span>
+          </div>
+          <div style="margin-top:1.2rem;display:flex;gap:0.8rem;flex-wrap:wrap;">
+            <a href="Horizon Organic Client Communication Plan .pdf" download class="btn btn-outline" style="font-size:0.82rem;padding:9px 20px;">⬇ Client Communication Plan (PDF)</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tableau Gallery -->
+    <div class="tableau-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:0.3rem;">
+        <h3 style="color:var(--navy);font-size:1.2rem;">Data Visualization — Tableau</h3>
+        <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.82rem;padding:9px 20px;">Browse My Full Tableau Gallery →</a>
+      </div>
+      <p class="portfolio-attribution" style="font-style:italic;color:var(--muted);font-size:0.84rem;margin-bottom:0.3rem;">👤 All Tableau dashboards are individual work products created independently by me.</p>
+      <div class="ccr-block" style="max-width:860px;margin-bottom:1.5rem;">
+        <div class="ccr-item">
+          <p class="ccr-label">Context</p>
+          <p class="ccr-text">Created across multiple coursework data analysis exercises using Tableau, a professional-grade business intelligence and visualization platform used widely in audit analytics, consulting, and financial services.</p>
+        </div>
+        <div class="ccr-item">
+          <p class="ccr-label">Reasoning</p>
+          <p class="ccr-text">I built these as part of two business analytics courses at Eller, Analytic Methods for Business and Statistical Inference in Management. The assignments pushed me to work with real datasets and present findings visually. What stuck with me was realizing that how you show data matters as much as the data itself. A chart that makes a pattern obvious in three seconds does more work than a table full of numbers. That is something I want to carry into audit, where being able to communicate what the numbers mean is just as important as finding them.</p>
+        </div>
+      </div>
+      <div class="tableau-grid">
+        <div class="tableau-card">
+          <img src="Tableau Bar Graph of Weekly Sales by Store.png" alt="Weekly Sales by Store Bar Chart" loading="lazy" />
+          <div class="tableau-card-body">
+            <p class="tableau-card-title">Weekly Sales by Store</p>
+            <p class="tableau-card-claim">Comparative bar analysis across retail locations; demonstrates ability to identify performance outliers in a dataset.</p>
+            <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--gold);font-weight:600;display:inline-block;margin-top:0.5rem;">View Interactive →</a>
+          </div>
+        </div>
+        <div class="tableau-card">
+          <img src="Tableau Dot Map of Store Location Showing Store Size and Weekly Sales.png" alt="Store Location Dot Map" loading="lazy" />
+          <div class="tableau-card-body">
+            <p class="tableau-card-title">Store Location &amp; Sales Dot Map</p>
+            <p class="tableau-card-claim">Geographic data layered with size and revenue variables; demonstrates multi-variable spatial analysis.</p>
+            <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--gold);font-weight:600;display:inline-block;margin-top:0.5rem;">View Interactive →</a>
+          </div>
+        </div>
+        <div class="tableau-card">
+          <img src="Tableau Exploration of Graduate_s Salaries from U.S. State Schools.png" alt="Graduate Salary Exploration" loading="lazy" />
+          <div class="tableau-card-body">
+            <p class="tableau-card-title">Graduate Salary Analysis — U.S. State Schools</p>
+            <p class="tableau-card-claim">Cross-institutional compensation analysis; demonstrates ability to draw comparative insights from large public datasets.</p>
+            <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--gold);font-weight:600;display:inline-block;margin-top:0.5rem;">View Interactive →</a>
+          </div>
+        </div>
+        <div class="tableau-card">
+          <img src="Tableau Impact of Temperature on Sales for Abercrombie & Fitch Co..png" alt="Temperature Impact on A&F Sales" loading="lazy" />
+          <div class="tableau-card-body">
+            <p class="tableau-card-title">Temperature Impact on Sales — Abercrombie &amp; Fitch</p>
+            <p class="tableau-card-claim">External variable correlation with retail revenue; demonstrates understanding of environmental factors in financial performance.</p>
+            <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--gold);font-weight:600;display:inline-block;margin-top:0.5rem;">View Interactive →</a>
+          </div>
+        </div>
+        <div class="tableau-card">
+          <img src="Tableau Weekly Sales by Quarter and Year.png" alt="Sales by Quarter and Year" loading="lazy" />
+          <div class="tableau-card-body">
+            <p class="tableau-card-title">Sales by Quarter &amp; Year</p>
+            <p class="tableau-card-claim">Longitudinal trend analysis with seasonal decomposition; directly mirrors audit revenue trend analysis methodology.</p>
+            <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--gold);font-weight:600;display:inline-block;margin-top:0.5rem;">View Interactive →</a>
+          </div>
+        </div>
+        <div class="tableau-card">
+          <img src="Tableau E. and J. Gallo Winery Ratings Average Rating by Type.png" alt="Gallo Winery Ratings by Type" loading="lazy" />
+          <div class="tableau-card-body">
+            <p class="tableau-card-title">E. &amp; J. Gallo Winery — Ratings by Wine Type</p>
+            <p class="tableau-card-claim">Category-level quality benchmarking; demonstrates ability to present comparative quality metrics in a visually clear format.</p>
+            <a href="https://public.tableau.com/app/profile/jake.radack/vizzes" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--gold);font-weight:600;display:inline-block;margin-top:0.5rem;">View Interactive →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume" class="section section-alt">
+  <div class="container">
+    <p class="section-label">Resume</p>
+    <h2 class="section-heading">The Record</h2>
+    <div class="divider"></div>
+    <div style="margin-bottom:2rem;">
+      <a href="Jake Radack Resume.pdf" download class="btn btn-primary" style="font-size:0.92rem;padding:12px 28px;">⬇ Download Resume (PDF)</a>
+    </div>
+    <div class="resume-wrap">
+      <div class="resume-header">
+        <h2>Jake Radack</h2>
+        <p class="resume-contact">
+          Tucson, Arizona &nbsp;·&nbsp; 480-493-6104 &nbsp;·&nbsp;
+          <a href="mailto:jake.radack1@gmail.com">jake.radack1@gmail.com</a> &nbsp;·&nbsp;
+          <a href="https://www.linkedin.com/in/jake-radack-1132b6384/" target="_blank">linkedin.com/in/jake-radack</a>
+        </p>
+      </div>
+
+      <div class="resume-section">
+        <div class="resume-section-title">Education &amp; Skills</div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">University of Arizona, Eller College of Management — Tucson, AZ</span>
+            <span class="resume-item-date">Undergrad May 2027</span>
+          </div>
+          <div class="resume-item-header" style="margin-top:2px;">
+            <span class="resume-item-sub">Bachelor of Science in Business Administration · Major: Accounting</span>
+          </div>
+          <ul><li>GPA: 3.69 · Dean's List · Dean's List Honorable Mention · Wildcat Recognition Scholarship Award</li></ul>
+        </div>
+        <div style="margin-top:0.8rem;">
+          <p style="font-size:0.82rem;font-weight:600;color:var(--navy);margin-bottom:0.4rem;">General Skills</p>
+          <div class="skills-row">
+            <span class="tag">Excel</span><span class="tag">Tableau</span><span class="tag">Data Analysis</span><span class="tag">Customer Service</span><span class="tag">Hospitality</span><span class="tag">Collaboration</span>
+          </div>
+          <p style="font-size:0.82rem;font-weight:600;color:var(--navy);margin-top:0.7rem;margin-bottom:0.4rem;">Accounting Skills</p>
+          <div class="skills-row">
+            <span class="tag">Financial Statements</span><span class="tag">Journal Entries</span><span class="tag">Accrual Accounting</span><span class="tag">GAAP Basics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-section">
+        <div class="resume-section-title">Professional Experience</div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">Eller Sales Club — Active Member</span>
+            <span class="resume-item-date">Sep 2025 – Present · Tucson, AZ</span>
+          </div>
+          <ul>
+            <li>Gained insight from 150 peers, guest speakers, and industry experts from around the country</li>
+            <li>Applied effective sales and interview tactics (SPIN and STAR) through hands-on activities</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">JW Marriott Pool Bar — Lead Bar Back, Food Runner</span>
+            <span class="resume-item-date">May – Aug 2025 · Phoenix, AZ</span>
+          </div>
+          <ul>
+            <li>Directed and coordinated with kitchen staff to ensure timely and accurate food delivery to guests</li>
+            <li>Opened/closed bar, managed inventory, prepped stations, and assisted bartenders</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">Palm Breeze Pool Care — Pool Technician</span>
+            <span class="resume-item-date">May – Aug 2024 · Phoenix, AZ</span>
+          </div>
+          <ul>
+            <li>Maintained chemical balance, clarity, and safety for 31 client pools through weekly service</li>
+            <li>Returned multiple green pools to clarity ahead of schedule, increasing customer retention</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">Tia Carmen at the JW Marriott — Lead Bar Back, Food Runner &amp; Busser</span>
+            <span class="resume-item-date">Jul 2022 – Dec 2023 · Phoenix, AZ</span>
+          </div>
+          <ul>
+            <li>Promoted through multiple roles to leadership, training new hires and directing food service flow</li>
+            <li>Supported service for 500+ guests nightly; consistently selected to train new bar backs</li>
+          </ul>
+        </div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">The Keg Steak House + Bar — Food Runner &amp; Busser</span>
+            <span class="resume-item-date">Mar 2021 – May 2022 · Phoenix, AZ</span>
+          </div>
+          <ul>
+            <li>Supported servers in high-volume restaurant; trained new bussers and food runners</li>
+            <li>Recognized by managers for efficiency, teamwork, and strong guest interaction skills</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="resume-section">
+        <div class="resume-section-title">Leadership Experience</div>
+        <div class="resume-item">
+          <div class="resume-item-header">
+            <span class="resume-item-title">Theta Xi Fraternity — Philanthropy, Brotherhood &amp; Social Committee / Health Chair</span>
+            <span class="resume-item-date">May 2024 – Present · Tucson, AZ</span>
+          </div>
+          <ul>
+            <li>Supported charity drives and campus partnerships; raised over $2,000 for Habitat for Humanity</li>
+            <li>Organized multiple events for 140 members by booking spaces and managing budgets of $30,000+</li>
+            <li>Designed and led educational sessions on mental health and anti-hazing for chapter members</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="resume-section">
+        <div class="resume-section-title">Activities &amp; Interests</div>
+        <p style="font-size:0.86rem;color:#3a4a5c;"><strong>Activities:</strong> Investment Club · AZ Mastiff Rescue Volunteer · Intramural Soccer and Softball</p>
+        <p style="font-size:0.86rem;color:#3a4a5c;margin-top:0.3rem;"><strong>Interests:</strong> Traveling · Boating · Fitness · Drawing · Old-School Comedy Movies · Skiing · Surfing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="section-label" style="color:var(--gold);">Let's Connect</p>
+        <h2 class="section-heading" style="color:var(--white);">Open for Opportunity</h2>
+        <div class="divider"></div>
+        <p>I am actively pursuing Big 4 audit internship opportunities for summer 2026 and beyond. If you are a recruiter, a practicing CPA, or a professional interested in connecting, I would genuinely like to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:jake.radack1@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉️</span>
+            jake.radack1@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/jake-radack-1132b6384/" target="_blank" class="contact-link">
+            <span class="contact-link-icon">💼</span>
+            linkedin.com/in/jake-radack
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="color:var(--white);font-size:1.05rem;margin-bottom:1.5rem;font-family:'Playfair Display',serif;">Send a Message</h3>
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" name="email" placeholder="jane@deloitte.com" />
+          </div>
+          <div class="form-group">
+            <label>Organization</label>
+            <input type="text" name="org" placeholder="Deloitte · PwC · EY · KPMG · Other" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea name="message" placeholder="Tell me about the opportunity, or just say hello..."></textarea>
+          </div>
+          <input type="hidden" name="_replyto" />
+          <button type="submit" class="btn btn-primary" style="width:100%;border:none;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Jake Radack · Eller College of Management, University of Arizona · jake.radack1@gmail.com</p>
+  <p style="margin-top:0.3rem;">© 2026 Jake Radack · Professional Persona Website</p>
+</footer>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.persona-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.persona-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold)' : '';
+    });
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.value-card, .portfolio-card, .tableau-card, .score-card, .quote-card, .timeline-item, .ibr-card').forEach(el => {
+    el.style.opacity = 0; el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>

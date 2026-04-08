@@ -1,0 +1,392 @@
+Received: from SJ1PR19MB6427.namprd19.prod.outlook.com (2603:10b6:a03:454::5)
+ by SA3PR19MB7832.namprd19.prod.outlook.com with HTTPS; Fri, 13 Mar 2026
+ 17:50:31 +0000
+Received: from SA0PR11CA0120.namprd11.prod.outlook.com (2603:10b6:806:d1::35)
+ by SJ1PR19MB6427.namprd19.prod.outlook.com (2603:10b6:a03:454::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9700.15; Fri, 13 Mar
+ 2026 17:50:27 +0000
+Received: from SN1PEPF000397AF.namprd05.prod.outlook.com
+ (2603:10b6:806:d1:cafe::d) by SA0PR11CA0120.outlook.office365.com
+ (2603:10b6:806:d1::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.9678.29 via Frontend Transport; Fri,
+ 13 Mar 2026 17:50:15 +0000
+Authentication-Results: spf=pass (sender IP is 209.85.167.198)
+ smtp.mailfrom=arizona.edu; dkim=pass (signature was verified)
+ header.d=arizona.edu;dmarc=pass action=none
+ header.from=arizona.edu;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of arizona.edu designates
+ 209.85.167.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=209.85.167.198; helo=mail-oi1-f198.google.com; pr=C
+Received: from mailgator.email.arizona.edu (35.84.106.208) by
+ SN1PEPF000397AF.mail.protection.outlook.com (10.167.248.53) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.9700.17
+ via Frontend Transport; Fri, 13 Mar 2026 17:50:26 +0000
+Received: from usb-smtp-inbound-delivery-1.mimecast.com (usb-smtp-inbound-delivery-1.mimecast.com [170.10.150.241])
+	by mailgator.email.arizona.edu (Postfix) with ESMTP id 75A6670000A4
+	for <jaradack@arizona.edu>; Fri, 13 Mar 2026 10:50:26 -0700 (MST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arizona.edu;
+	s=mimecast20240207; t=1773424226;
+	h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type; bh=D0mp06eksX7xa7+w0sPgwbSrCIBsJm2glCCBvEcqd7k=;
+	b=fXEmKURhMmGgSrrvTkL2oU1zmDS1DA5StdCy90hKAz9tn8Lj1FqqKiGW89QiUJ1exy26yA
+	rIYsTGaI1a/9fNsIapH6rLl7stnmBnDrSg4y6NYHZl9D4aDUQU4cr8Lz0NeUCIHS4/fYNd
+	JTY+1kJYCqsl1O+JtKvExmSwjGX48GUuY6Gtlz/lo+UmgKc6eHk6PG77LOH5zI1vGuE3bT
+	tV2VwQI3ZM+SRhWVcli1G3DTh0AG+QIU2NpAPzCiWX9PZatO2vHjLcHIxDMOIVNTwzs9AZ
+	Rw5vKGnOhHVbCUKhHZC2Wqlwz+9ppAnRWgPnOKqsJ52ZHkH9hVNOXDqn/Y/DvA==
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com
+ [209.85.167.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ usb-mta-21-8k5urMGEOmub98lZ9BWxNw-1; Fri, 13 Mar 2026 10:50:23 -0700
+X-MC-Unique: 8k5urMGEOmub98lZ9BWxNw-1
+X-Mimecast-MFC-AGG-ID: 8k5urMGEOmub98lZ9BWxNw_1773424223
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-466f0785d24so10088008b6e.3
+        for <jaradack@arizona.edu>; Fri, 13 Mar 2026 10:50:23 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1773424222; x=1774029022;
+        h=to:from:subject:date:message-id:reply-to:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=8g9O4n4dTn+Gg2oradtlWieXb442eN9RTvWZqTrKJvo=;
+        b=TT5iiYrT/6ZyGmBGw7S55oJjzjZYTzSYbZCqe74+FrITU3obU6H1awUPVJw5JFZqOd
+         Z7aL8zsHrVz3pZEkoOksTZjjovhrq+/xvJ0sggjES+RgCYWZp1WZDsOSU010VVlqKv80
+         tZ++IVaZPmC+m2jeYsUtVdP0Au64HD7vOtUZJ14an5fT5IQLhqWo3QG7j2ZsrdUUpN+b
+         ADMXf8FEArucxeyzxK8fGB2or7W5qj2SLUOmU2XNlRG/PlRJXlOHcVqewNO1p3yIqOFp
+         hvUaia6Eb7jrhfHyACVcD/dlhpwEusDDObCSu0nVxqMOBFlktKEui9sZwXIUbbWarTN+
+         nPuw==
+X-Gm-Message-State: AOJu0YyxLDz/C6RZNbIYqq80xN7eujSZWSYO5gvJEGGkzVN0RIhvCTAI
+	WHrntdGo64ycuxarqSm+vPQ+kqXhpUsz84L8iC9hIZbXkgaQIl7HcIRYw9xqs7lcUBSd1wb6mP6
+	rmE47PtlEuJic0hqeKirea8Y9vwXpaUkR3xjUdD9RmcUsLRlhhvw9JR9+BWS0N++zGk5G0DvmAP
+	K4+JxToQwpJj+v4NL+s0p4dXc97az4wqI1DD4p8+IJfMRHruetKlwiE3Mc20zV6i6zBA50OFSMC
+	rSDhIH7Yakop0T5xI8=
+X-Gm-Gg: ATEYQzzZRoHCWt7s2Ngt5rtz3eTaFoRsZEUFvOj1D3NDACKiFPrp/PfaRNvRJbCnACh
+	Xz9MZWCV0cr8ASSx83zSM5eFCwwg1ueHFsjpamVnWtr/bj3SCbd5/icK2IKAb/3BETSMv47K43H
+	p6XAe2TtU5zJud9C2G9Oj9qO6K3DsXLNkhuGd4hzWpYMfMphTA1+KsmUH56yQJ
+X-Received: by 2002:a05:6808:5281:b0:455:bebf:af41 with SMTP id 5614622812f47-4675755f379mr2122515b6e.52.1773424222686;
+        Fri, 13 Mar 2026 10:50:22 -0700 (PDT)
+X-Received: by 2002:a05:6808:5281:b0:455:bebf:af41 with SMTP id
+ 5614622812f47-4675755f379mr2122500b6e.52.1773424222270; Fri, 13 Mar 2026
+ 10:50:22 -0700 (PDT)
+Reply-To: amberrichard@arizona.edu
+Message-ID: <autogen-java-c461ac32-b321-44e6-8d65-d04bd4367dc1@google.com>
+Date: Fri, 13 Mar 2026 17:50:22 +0000
+Subject: [CATMAIL]BCOM: TP#3 Presentation Scoring
+From: amberrichard@arizona.edu
+To: jaradack@arizona.edu
+X-ua-ms: gsuite
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: diZ2pZ0JSLzImSGbbCJtM0Y5RcV4dzqPEku5-1YP24c_1773424223
+X-Mimecast-Originator: arizona.edu
+Content-Type: multipart/alternative; boundary="000000000000ce1343064ceb80c7"
+Return-Path: amberrichard@arizona.edu
+X-MS-Exchange-Organization-ExpirationStartTime: 13 Mar 2026 17:50:27.1263
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: f866b19a-6e13-4e08-fbb4-08de812902a5
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 5ee35505-eb8e-4929-937d-645df5013288:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-Exchange-SkipListedInternetSender: ip=[209.85.167.198];domain=mail-oi1-f198.google.com
+X-MS-Exchange-ExternalOriginalInternetSender: ip=[209.85.167.198];domain=mail-oi1-f198.google.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PEPF000397AF:EE_|SJ1PR19MB6427:EE_|SA3PR19MB7832:EE_
+X-MS-Exchange-Organization-AuthSource: SN1PEPF000397AF.namprd05.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: f866b19a-6e13-4e08-fbb4-08de812902a5
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|43022699015|3089299003|82310400026|8096899003|56012099003|19002099003|55112099003;
+X-Forefront-Antispam-Report: CIP:35.84.106.208;CTRY:US;LANG:en;SCL:-1;SRV:;IPV:NLI;SFV:NSPM;H:mail-oi1-f198.google.com;PTR:mail-oi1-f198.google.com;CAT:NONE;SFS:(13230040)(43022699015)(3089299003)(82310400026)(8096899003)(56012099003)(19002099003)(55112099003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Mar 2026 17:50:26.9648
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f866b19a-6e13-4e08-fbb4-08de812902a5
+X-MS-Exchange-CrossTenant-Id: 5ee35505-eb8e-4929-937d-645df5013288
+X-MS-Exchange-CrossTenant-AuthSource: SN1PEPF000397AF.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR19MB6427
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.1151664
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.9700.003
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(4710137)(4999163)(920097)(930201)(20251009189)(140003)(1420198);
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?K21IcXpWcFVJY0VyTE1VR2NlcDFKa1ZBY2ZCYkZJdExMOHJlZjB3eENGWUg2?=
+ =?utf-8?B?c1NpeDdseHVsaFZLSC9DaTJzVlltOXBVSkVtSVVkVWxpRXBjV0pzL2MrVTZy?=
+ =?utf-8?B?bS9wV2dtbTZXNDhJendKK25BNlZpRFZOajk3Wk1TcFZuNUtRS01LOWZKUGZk?=
+ =?utf-8?B?TjNZOEU1QTB1SlBSTkFBWDFxMytpOWNQeFdFUG5Ea1NrSDlGaXJFWkRSSVR6?=
+ =?utf-8?B?WWRTeVJaeTBicG5jWVNRTi9sanNpU01QaHJ1VncyWEN0R1JiU1lIRkhJZTBT?=
+ =?utf-8?B?SEFMU2tHOWpuWlR4OHF4ZU51MzhOdHE1aWdKTWxIeU9VOHo0T3JvR1R3b1lK?=
+ =?utf-8?B?Ylhob3ZhMU56ZFNDL0FuWEhSN3hZUXphN2JRdUJ6L0RoR2tWZFdhQjVqY1lJ?=
+ =?utf-8?B?ZXV4L21FcXdzNzZaRW5rbDRzalY1RkRveVF4b2o3UGtpNFl6dzBSUHJJRit2?=
+ =?utf-8?B?bXZObDlTTFVadVBOcXBzWkJWTjNqTHBZWkozZXluUXhrVlVlc1liYVQ4Vkxr?=
+ =?utf-8?B?N0FSUjFMWFMyMTNpSE9Fb2xrb2VUTnI0S0dPYXpJNExIMzM5R09CZlAwalhZ?=
+ =?utf-8?B?K0VKb203dFlzWWhtdnJBSlF5WWRkaXV4eGdoT3FJdFRLamNVNHlybXpHMmlx?=
+ =?utf-8?B?OVNyZDJpeHFneDc0dnloOWdJcFYwa2dDazlGUTEwWG05YlZHZHViaS9uUlQw?=
+ =?utf-8?B?YnVmKzYzTDY1MW8rYlhQRWlGajAxVDM2emo5L3ZrL2hZYW8rQzZPSmJ4U2xW?=
+ =?utf-8?B?M2RNMnRqekRqcTVjbU1ZOFpOd01jdS9xQTVuN2NDbEZwTThtUGh2Z0FFMlJC?=
+ =?utf-8?B?TVFYRjNMaEdrQklsejVVQUVRcHFLdjJTUi9jQzhFUWFuNHhUN2xNSkxtaEw1?=
+ =?utf-8?B?ekhYeEpWejhHRGNGTUx2d09uLzRIQm5KV2tROFU1SUJuVFV0U3hQVWlJYU9u?=
+ =?utf-8?B?Z1M5U3FhcWQ5amVTZXZndi9QNVlQZHB2UWt6eEg2TzNuZTIzS2RDcy92NkFR?=
+ =?utf-8?B?M3NSSUdZMjQ4SDhDR1ZYaU9Pemh2d2hQOXN1SWJjbVdkUXI4anV1ekpQbUpW?=
+ =?utf-8?B?SzlXbkkvc1NSYkV4KzEwZEhqZytGQm5zRFZwY2hScnRxSWorckRPMHQzYW1F?=
+ =?utf-8?B?SnJtNk96WSt5My9yVzBOQmt0dnRMamd1V2ZJQ3ZpYkQwOXNXdE5pYkd5ZG04?=
+ =?utf-8?B?YVBEcFowWjc0V2xLaXBWS1ErL0J5TUp2cFdaRHdxR1A0SkZVZndqREl6ejdm?=
+ =?utf-8?B?TGt0RUhZN3RTM01xS09UM0lhamNxakVkSmliYktGcStHck1QUnlTeW1kcUNS?=
+ =?utf-8?B?N09nT3BWOURBS3BSNFhEcThkd2pWRjdTMTdjSkgrSjZ2YzNNQmVSbzBOV0Z2?=
+ =?utf-8?B?ZkF3ZHJzbzB4ZFRHWU05VzR2ZGJGMllyeWFwblBJbEFsV0RDblk1MnhwTmRy?=
+ =?utf-8?B?bm5OQUEwbEpoaXEvbXFHUEZaTk8wamg0QlZxaVgwRmhra0t5ZW5Mb2JYNzd2?=
+ =?utf-8?B?U1R3Vk5uK2RaWGIyY3FBTnNhSEhlZlVNQ1R6WWJqblVwTjkwU25BcTVwSFlm?=
+ =?utf-8?B?NDk3RVJBM3dyZUd1WE5pWHRiMFFJbzN3MHVVbGE4aGNQTlFDak1kNnZkU1pL?=
+ =?utf-8?B?QldEb3ljb2NxM0dNUDNQSnUvZUdqbUt1dmFndkFJRi96YlpkVGZxRVgvL0tX?=
+ =?utf-8?B?d0k2TXlCOTJVZkpkYk4yNURVbmRxRS9XQi9CT2QyWFBQbzFpUGdlcEhZS3ZP?=
+ =?utf-8?B?eEV5cFJucjNKM2ZjNEVuOE9jUkR1cU5OUG5HT0x3d1JUbXR1WFZlUklSVTBG?=
+ =?utf-8?B?SVJrbVNXM2JUbm5HQThiSUh5c2c5M3lpNnU3OWRMQnZmQzRmRUw4a1ZueE1T?=
+ =?utf-8?B?c0liZlNjd0lYUG1NKzl1V3F3dEEvK3B6WGlFRkZIZEw3cFVqNngySkd2VDVl?=
+ =?utf-8?B?Qm9JeXVVVThKU0taTFZxa0JFRTZENk8zZVc5a2IvMFZsTkdLelVzVFZUUjNK?=
+ =?utf-8?B?TGg3M0dMemhxRVArOTAvOWF3M0lrN0tmbGl4Nlp3a3o3RVRubzYvMFAvMXNY?=
+ =?utf-8?B?aXFoWE5TWW9nbDh1bEJIa1FNN0pZK0RJLzhXRnpVa0ZsNHplZXBzdnU4bFRM?=
+ =?utf-8?B?ZmVGSk0vMnFYMjZOeEQ4R1puTkk1ekU0SWcrTngxQ3JQT1c1NjVzeDJRLzhr?=
+ =?utf-8?B?Tk5rRUEyUHJkUUZLMW9kU2FoeTNjQnFKNGN2eEkrR0JHTElpNlVIOCtQdkxs?=
+ =?utf-8?B?NDB5MDcvZnZHdXM1L200eXV4cXVLQW5OeUFtWitKbE1ORWkxMklWU0JxWlFa?=
+ =?utf-8?B?MEtvLzBiaDZoQzd2SVQ2Q3BQYW9NU01FaXcxWVZreUl1bnpCWXovMWF3U3FU?=
+ =?utf-8?B?QXdJNGtBbzd4cFgrUjVEaHdZUFJKUUowSzVuNkkvazIzTkNPV1I3MG9XQnVi?=
+ =?utf-8?B?bFozSk0rS2hWNE5xdzVrM00vQjhTYndzYWMxeU5lZHNPM09FY0UwZFRpZnpW?=
+ =?utf-8?B?UUZETTViYXRZSk4rOGtDUVlTNk9jTlVFSjFUWUZRUzF1QWl6RCtDcE1DV0tK?=
+ =?utf-8?B?S1FFZE56T3BOYzNBQTlkMTBBMEFPaVVnU0lzSkR4VUdtRzBDQWJsRzNMM0l6?=
+ =?utf-8?B?NVdlK0MyM05VWHZWbFI3OW9QZStVazRrTnBrYWlPWkNDM2lna3pzbFhaQ3Rv?=
+ =?utf-8?B?a1ZLaFZtVG5FQ1duci9aK0o2SVRpOWFYUmlCQW5nTjBQV3Noc3I5eXdoVzBy?=
+ =?utf-8?B?YmJHZndST2VPTDh2QmtKc3cwMWwxdVFyWEhHelJOa2pDcXRJUGw0WVVXWHht?=
+ =?utf-8?B?dTVYYVdqbHBqUmE1RHRXN1JLWCswcTVsQWF6RlkxN3cvWCtGRHZWVWFVc0NO?=
+ =?utf-8?B?NmpUWXp1WjJSYWh3VjlodDVpK21ja0p1a28xYllJdStEdGhGaVhBLzJlREZq?=
+ =?utf-8?B?bklQeHo1aG5YajRaWThmakFtaXdDSWpCNm9lOWUrSGlSUlJCUDl1VGRGYWYr?=
+ =?utf-8?B?OFVSK09KZWd3R0xoRDdrRFdWQTdZRXRNNVZZNG4ySmhuVVNCVXEwbUs4cldR?=
+ =?utf-8?B?ZFNUTG1Uc25ZQmhMZ2UyZnRSb3pUYys2dWVLRk45UFNKQXFHcndRRnEyaW1k?=
+ =?utf-8?B?Qkc5YXppSlJZTGlqY0ZVTGd3OFdZTkoxaGVHRWE5SUZVaVFWVkdnSHloRG9V?=
+ =?utf-8?B?eVcyR1lnUC9tcHRuNUxnNFhwQVoyL1g4NmxzaHBZT054cGlydks2Mmo5M0JU?=
+ =?utf-8?Q?3RPPRYboqq9obdLV3poYsJyUkoqZ/erU33tJrLRiPtV//vv?=
+MIME-Version: 1.0
+
+--000000000000ce1343064ceb80c7
+Content-Type: text/plain; charset=UTF-8; format=flowed; delsp=yes
+Content-Transfer-Encoding: quoted-printable
+
+Hi Jake,
+Congratulations on reaching the Client Communication Plan presentation =20
+mid-point milestone! There are many strengths to celebrate and some =20
+opportunities to leverage those strengths to even greater success when we =
+=20
+come back around to the final Case Competition Assignment with your team. =
+=20
+The summary feedback below is designed to breakdown the assessment of your =
+=20
+plan and your contributions during the presentation, and a detailed =20
+personal email to your team will follow.
+
+You earned 47.4/50 points for this project. Part of this score is shared =
+=20
+with your teammates and part of it is individual to you. Below, you will =
+=20
+see the score breakdown to help your team and you identify targeted areas =
+=20
+for improvement.
+
+Critical Thinking
+This category is worth 18% of the total score. It is a shared category with=
+ =20
+your team. Beyond meeting the basic "ask" of the assignment, teams =20
+demonstrate their collective depth and breadth of thinking by:
+
+engaging the audience with appropriate frame, purpose, and strategic =20
+approach;
+recognizing the audience's situation and establishing relevance; and
+driving the discussion to meet audience's need for information.
+
+Your team's Critical Thinking in this presentation: "High Meets =20
+Expectations".
+
+Logic & Reasoning
+This category is worth 18% of the total score. It is a shared category with=
+ =20
+your team. Teams should demonstrate clear logic and reasoning through:
+
+
+claims that are explicitly stated, logical, and credible;
+evident ideas and reasoning provided to support claims and assertions; and
+robust supporting evidence and data that are relevant and varied.
+
+Your team's Logic & Reasoning in this presentation: "High Meets =20
+Expectations".
+
+Structural Coherence
+This category is worth 9% of the total score. It is a shared category with =
+=20
+your team. Teams should demonstrate structural coherence through:
+
+
+clear sense of purpose, coherence, and unity;
+smooth and logical flow of ideas;
+clear and complete section development; and
+highly effective transitions between sections.
+
+Your team's Structural Coherence in this presentation: "High Meets =20
+Expectations"
+
+Visual Design
+This category is worth 9% of the total score. It is a shared category with =
+=20
+your team. Teams are expected to utilize design that:
+
+demonstrates professionalism
+conveys complex concepts; and
+illustrates key points and advances the discussion.
+
+Your team's Visual Design in this presentation: Exceeds Expectations
+
+Q&A
+This category is worth 6% of the total score. It is a shared category with =
+=20
+your team. Teams are expected to:
+
+engage in productive Q&A with the audience that advances the team's message=
+;
+demonstrated interpersonal skills in a professional, conversational, and =
+=20
+confident manner; and
+transition back to key ideas and manage digressions.
+
+If your team did not complete a Q&A, there is are no points earned in this =
+=20
+category.
+Your team's Q&A in this presentation: "High Meets Expectations".
+
+Delivery of Content
+This category is worth 18% of the total score and is individual to you. For=
+ =20
+this, I am looking and listening for a good rate of delivery that is =20
+engaging in style, language that is precise and concise, and appropriate =
+=20
+non-verbals like expression, eye contact, and gestures. If you had a very =
+=20
+short section (<1 minute), I probably didn't have enough to really assess, =
+=20
+and your score will reflect that.
+Your Delivery of Content in this presentation: "Exceeds Expectations".
+
+Professional Credibility
+This category is worth 18% of the total score and is individual to you. =20
+Here, we are interested in your ability to project your professional =20
+persona to create an impression of honesty and competency as a foundation, =
+=20
+and to express interest and passion. Presenters achieve these things by =20
+appearing relaxed, poised, and confident, as well as connecting with the =
+=20
+intended audience. Sounding scripted or not knowing what you re talking =20
+about really hurts in this area. If you had a very short section (<1 =20
+minute), I probably didn't have enough to really assess, and your score =20
+will reflect that.
+Your Professional Credibility in this presentation: "Exceeds Expectations".
+
+Error Interference
+This category is worth 4% of the total score and is individual to you. This=
+ =20
+is where the details lie. Interference can be anything that gets in the way=
+ =20
+of your audience's ability to receive your message. The most common =20
+examples in this presentation were forgetting who your audience once with =
+=20
+the wrong pronouns or casual language.
+Your Error Interference in this presentation: "Exceeds Expectations".
+
+Reach out to me if you have questions after reading this and the team email=
+ =20
+I will send later today.
+Best, Amber
+_________________________________________
+Amber Richard, MBA, MEd, MLS
+Business Communication Senior Lecturer
+Management & Organizations and Executive Education Faculty
+Chief of Staff, Eller College of Management
+University of Arizona
+
+--000000000000ce1343064ceb80c7
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">Hi=
+ Jake, <br>Congratulations on reaching the Client Communication Plan presen=
+tation mid-point milestone! There are many strengths to celebrate and some =
+opportunities to leverage those strengths to even greater success when we c=
+ome back around to the final Case Competition Assignment with your team. Th=
+e summary feedback below is designed to breakdown the assessment of your pl=
+an and your contributions during the presentation, and a detailed personal =
+email to your team will follow. <br><br>You earned 47.4/50 points for this =
+project. Part of this score is shared with your teammates and part of it is=
+ individual to you.  Below, you will see the score breakdown to help your t=
+eam and you identify targeted areas for improvement. <br><br><b>Critical Th=
+inking</b><br>This category is worth 18% of the total score. It is a shared=
+ category with your team. Beyond meeting the basic &quot;ask&quot; of the a=
+ssignment, teams demonstrate their collective depth and breadth of thinking=
+ by: <ul><li>engaging the audience with appropriate frame, purpose, and str=
+ategic approach;  </li><li>recognizing the audience=E2=80=99s situation and=
+ establishing relevance; and</li><li>driving the discussion to meet audienc=
+e=E2=80=99s need for information.</li></ul><br><i>Your team's Critical Thin=
+king in this presentation: &quot;High Meets Expectations&quot;</i>.<br><br>=
+<b>Logic &amp; Reasoning</b><br>This category is worth 18% of the total sco=
+re. It is a shared category with your team. Teams should demonstrate clear =
+logic and reasoning through: <br><ul><li>claims that are explicitly stated,=
+ logical, and credible;</li><li>evident ideas and reasoning provided to sup=
+port claims and assertions; and </li><li>robust supporting evidence and dat=
+a that are relevant and varied.</li></ul><br><i>Your team's Logic &amp; Rea=
+soning in this presentation: &quot;High Meets Expectations&quot;.</i><br><b=
+r><b>Structural Coherence</b><br>This category is worth 9% of the total sco=
+re. It is a shared category with your team. Teams should demonstrate struct=
+ural coherence through:<br><ul><li>clear sense of purpose, coherence, and u=
+nity; </li><li>smooth and logical flow of ideas; </li><li>clear and complet=
+e section development; and </li><li>highly effective transitions between se=
+ctions. </li></ul><br><i>Your team's Structural Coherence in this presentat=
+ion: &quot;High Meets Expectations&quot; </i><br><br><b>Visual Design</b><b=
+r>This category is worth 9% of the total score. It is a shared category wit=
+h your team. Teams are expected to utilize design that: <ul><li>demonstrate=
+s professionalism</li><li>conveys complex concepts; and </li><li>illustrate=
+s key points and advances the discussion. </li></ul><br><i>Your team's Visu=
+al Design in this presentation:  Exceeds Expectations</i><br><br><b>Q&amp;A=
+</b><br>This category is worth 6% of the total score. It is a shared catego=
+ry with your team. Teams are expected to: <ul><li>engage in productive Q&am=
+p;A with the audience that advances the team's message;</li><li>demonstrate=
+d interpersonal skills in a professional, conversational, and confident man=
+ner; and </li><li>transition back to key ideas and manage digressions. </li=
+></ul><li>If your team did not complete a Q&amp;A, there is are no points e=
+arned in this category.</li><br><i>Your team's Q&amp;A in this presentation=
+: &quot;High Meets Expectations&quot;.</i><br><br><b>Delivery of Content </=
+b> <br>This category is worth 18% of the total score and is individual to y=
+ou. For this, I am looking and listening for a good rate of delivery that i=
+s engaging in style, language that is precise and concise, and appropriate =
+non-verbals like expression, eye contact, and gestures. If you had a very s=
+hort section (&lt;1 minute), I probably didn't have enough to really assess=
+, and your score will reflect that.<br> <i>Your Delivery of Content in this=
+ presentation: &quot;Exceeds Expectations&quot;.</i><br><br><b>Professional=
+ Credibility</b> <br>This category is worth 18% of the total score and is i=
+ndividual to you. Here, we are interested in your ability to project your p=
+rofessional persona to create an impression of honesty and competency as a =
+foundation, and to express interest and passion. Presenters achieve these t=
+hings by appearing relaxed, poised, and confident, as well as connecting wi=
+th the intended audience. Sounding scripted or not knowing what you re talk=
+ing about really hurts in this area. If you had a very short section (&lt;1=
+ minute), I probably didn't have enough to really assess, and your score wi=
+ll reflect that. <br><i>Your Professional Credibility in this presentation:=
+ &quot;Exceeds Expectations&quot;. </i><br><br><b>Error Interference</b><br=
+>This category is worth 4% of the total score and is individual to you. Thi=
+s is where the details lie. Interference can be anything that gets in the w=
+ay of your audience's ability to receive your message. The most common exam=
+ples in this presentation were forgetting who your audience once with the w=
+rong pronouns or casual language. <br><i>Your Error Interference in this pr=
+esentation: &quot;Exceeds Expectations&quot;. </i><br><br>Reach out to me i=
+f you have questions after reading this and the team email I will send late=
+r today.<br>Best, Amber<br>_________________________________________<br>Amb=
+er Richard, MBA, MEd, MLS<br>Business Communication Senior Lecturer&nbsp;<b=
+r>Management &amp; Organizations and Executive Education Faculty<br>Chief o=
+f Staff, Eller College of Management<br>University of Arizona<br>
+
+--000000000000ce1343064ceb80c7--
